@@ -1,11 +1,11 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lord of the Mysteries (แฟนเกม)</title>
 <meta name="claude:search" content="Lord of the Mysteries แฟนเกมไม่เป็นทางการ เป็นเกมพิกเซลอาร์ต tactical roguelike แนว dark fantasy steampunk ภาษาไทย เลือกเส้นทางพลัง เดินแผนที่สุ่ม ต่อสู้แบบผลัดตาบนตาราง และปรุงน้ำยาเลื่อนลำดับ">
 <style>:root{--bg:#10151f;--pn:#1d2430;--ink:#e6dcc3;--cu:#c07a45;--gr:#6f8f78;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Sarabun,sans-serif}main{max-width:420px;margin:auto;padding:10px}
+body{margin:0;background:var(--bg) repeating-conic-gradient(#ffffff05 0 25%,#0000 0 50%) 0 0/8px 8px;color:var(--ink);font:15px/1.6 Sarabun,sans-serif}main{max-width:420px;margin:auto;padding:10px}
 h1,h2{font-family:Georgia,serif;color:var(--cu);margin:6px 0}
-button{font:inherit;background:var(--pn);color:var(--ink);border:2px solid var(--cu);box-shadow:3px 3px 0 #000;padding:5px 10px;margin:3px;cursor:pointer}button:disabled{opacity:.4}button.on{background:var(--cu);color:#111}
+button{font:inherit;background:var(--pn);color:var(--ink);border:0;box-shadow:inset -3px -3px 0 #0007,inset 3px 3px 0 #fff2,0 -3px 0 var(--cu),0 3px 0 var(--cu),-3px 0 0 var(--cu),3px 0 0 var(--cu);padding:6px 10px;margin:6px 5px;cursor:pointer}button:disabled{opacity:.4}button.on{background:var(--cu);color:#111}
 .hero{position:relative;text-align:center;margin:8px 6px 18px;padding:10px 8px;background:#1b2030;box-shadow:0 -4px 0 var(--cu),0 4px 0 var(--cu),-4px 0 0 var(--cu),4px 0 0 var(--cu),0 8px 0 4px #000}.hero p{margin:4px 0 8px}.hero i{position:absolute;top:2px;left:2px;animation:spin 2s steps(4) infinite}.hero i+i{left:auto;right:2px;animation-direction:reverse}.hero i img{width:24px;height:24px}@keyframes spin{to{transform:rotate(90deg)}}@media(prefers-reduced-motion:reduce){.hero i{animation:none}}.menu button{display:block;width:calc(100% - 12px);margin:14px 6px;padding:8px;font-weight:bold;border:0;background:#2b3342;box-shadow:inset -4px -4px 0 #141925,inset 4px 4px 0 #47536a,0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000}.menu button:active{box-shadow:inset 4px 4px 0 #141925,0 -4px 0 var(--cu),0 4px 0 var(--cu),-4px 0 0 var(--cu),4px 0 0 var(--cu)}
-.p{background:var(--pn);border:2px solid var(--gr);padding:8px;margin:6px 0}canvas{width:100%;image-rendering:pixelated;display:block;border:3px double var(--cu)}</style></head><body><main id="m"></main>
+.p{background:var(--pn);box-shadow:0 -4px 0 var(--gr),0 4px 0 var(--gr),-4px 0 0 var(--gr),4px 0 0 var(--gr),0 8px 0 #0008;padding:8px;margin:12px 4px}canvas{width:100%;image-rendering:pixelated;display:block;border:3px double var(--cu)}</style></head><body><main id="m"></main>
 <script>
 const $=document.getElementById('m'),R=n=>Math.random()*n|0,KEY='foolsera';
 const ART={hero:"....kkkk....|...kkkkkk...|.kkkkkkkkkk.|....ssss....|....sess....|...cccccc...|..ccbccccc..|..scccycs...|...cccccc...|...cc..cc...|...cc..cc...|..kkk..kkk..",
@@ -115,6 +115,8 @@ glow(B.me.x*48+24,B.me.y*48+24,70,'#ffb45a38');[8,328].forEach(a=>{glow(a,8,90+M
 for(let i=0;i<7;i++)glow((i*67+now/60)%440-50,40+i*41%240,55,'#9fb6c414');
 const v=x.createRadialGradient(168,144,100,168,144,240);v.addColorStop(0,'#0000');v.addColorStop(1,'#000a');x.fillStyle=v;x.fillRect(0,0,336,288);
 B.fx.forEach(f=>{if(f.t[0]=='-'&&now-f.at<220){x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();for(let i=0;i<3;i++){x.moveTo(f.x*48+10+i*9,f.y*48+8);x.lineTo(f.x*48+2+i*9,f.y*48+38)}x.stroke()}});
+B.fx.forEach(f=>{const a=(now-f.at)/700;x.fillStyle=f.c;for(let i=0;i<10;i++){const d=8+a*(i%2?36:22),g=i*.628+a;x.fillRect(f.x*48+22+Math.cos(g)*d|0,f.y*48+22+Math.sin(g)*d|0,a<.5?4:2,a<.5?4:2)}});
+el.style.transform=B.fx.some(f=>f.c=='#f66'&&now-f.at<250)&&!matchMedia('(prefers-reduced-motion:reduce)').matches?`translateX(${R(9)-4}px)`:'';
 x.font='bold 15px sans-serif';B.fx=B.fx.filter(f=>now-f.at<700);B.fx.forEach(f=>{x.fillStyle=f.c;x.fillText(f.t,f.x*48+14,f.y*48+26-(now-f.at)/40)})}
 setInterval(paint,80);
 function win(){const t=B.t;B=null;S.gold+=t=='elite'?30:15;S.ing.herb+=1+R(2);S.ing.eye+=R(2)||t=='elite'?1:0;if(t=='elite')S.ing.core++;meta.lore++;
